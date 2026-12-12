@@ -43,7 +43,7 @@ jobs:
           "$TOOLS/aapt2" compile --dir app/src/main/res -o "$WORK/resources.zip"
           "$TOOLS/aapt2" link -o "$WORK/unsigned.apk" --manifest "$WORK/AndroidManifest.xml" -I "$ANDROID_JAR" --java "$WORK/gen" --min-sdk-version 26 --target-sdk-version 34 --version-code 1 --version-name 0.1.0 "$WORK/resources.zip"
           find app/src/main/java "$WORK/gen" -name '*.java' > "$WORK/sources.txt"
-          javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$WORK/classes" @"$WORK/sources.txt"
+          javac -encoding UTF-8 --release 8 -classpath "$ANDROID_JAR" -d "$WORK/classes" @"$WORK/sources.txt"
           jar cf "$WORK/classes.jar" -C "$WORK/classes" .
           "$TOOLS/d8" --lib "$ANDROID_JAR" --min-api 26 --output "$WORK/dex" "$WORK/classes.jar"
           (cd "$WORK/dex" && zip -q -0 "$WORK/unsigned.apk" classes*.dex)
